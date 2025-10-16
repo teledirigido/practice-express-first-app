@@ -11,14 +11,7 @@ Vamos a construir nuestra primera aplicación web con Node.js y Express, sirvien
 
 ### 2. Configuración del Proyecto
 
-**Nota:** A diferencia de otros proyectos, este NO tiene `package.json` pre-configurado. Tú crearás todo desde cero siguiendo las iteraciones a continuación.
-
-## Archivos que TÚ Crearás
-
-Durante la Iteración 0, crearás estos archivos:
-- ✅ `package.json` (con `npm init -y`)
-- ✅ `.env` (copiando de `.env.example`)
-- ✅ Añadir morgan a `app.js`
+**Nota:** Este proyecto NO tiene `package.json` pre-configurado. Tú crearás todo desde cero siguiendo las iteraciones a continuación.
 
 ## Estructura de los Archivos
 
@@ -31,11 +24,10 @@ express-first-app/
 │   ├── blog.html       # Página del blog
 │   └── 404.html        # Página de error 404
 ├── public/             # Archivos estáticos (CSS, imágenes, etc.)
-│   └── styles.css      # Tu archivo CSS (vacío, añade estilos tú)
-├── package.json        # Dependencias y scripts (lo crearás en Iteración 0)
+│   ├── styles.css      # Tu archivo CSS (vacío, añade estilos tú)
+│   └── images/         # Imágenes
+│       └── about-us.gif # Imagen para la página About
 ├── .env.example        # Plantilla para variables de entorno
-├── .env                # Variables de entorno (lo crearás en Iteración 0)
-└── node_modules/       # Dependencias instaladas (generado por npm)
 ```
 
 **Descripción de archivos clave:**
@@ -45,7 +37,6 @@ express-first-app/
 - **public/** - Carpeta para archivos estáticos (CSS, imágenes, JavaScript del cliente).
 - **public/styles.css** - Archivo CSS vacío donde puedes añadir tus estilos personalizados.
 - **.env** - Archivo para almacenar variables de entorno como el puerto del servidor.
-- **package.json** - Define las dependencias del proyecto y scripts npm.
 
 ## Tu Tarea
 
@@ -240,6 +231,14 @@ app.use((request, response) => {
 
 **Verifica que funciona:**
 Visita `http://localhost:3000/ruta-que-no-existe` en tu navegador. Deberías ver la página 404.
+
+---
+
+### Iteración 5: Añade Estilos CSS
+
+Ahora que todas tus rutas funcionan, es momento de darle estilo a tu aplicación. 
+
+Abre el archivo `public/styles.css` y añade tus propios estilos CSS.
 
 ---
 

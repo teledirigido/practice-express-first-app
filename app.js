@@ -7,15 +7,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 const app = express();
 
-// Implementar ruta GET / (home)
+// ITERACIÓN 0: Configurar archivos estáticos y Morgan aquí
 
-// Implementar ruta GET /about
 
-// Implementar ruta GET /blog
+// ITERACIÓN 1: Implementar ruta GET / (home)
 
-// Implementar ruta 404 (catch-all)
 
-// No edites esto 
+// ITERACIÓN 2: Implementar ruta GET /about
+
+
+// ITERACIÓN 3: Implementar ruta GET /blog
+
+
+// ITERACIÓN 4: Implementar ruta 404 (catch-all)
+
+// No edites esto ⬇️
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 }).on('error', (err) => {
