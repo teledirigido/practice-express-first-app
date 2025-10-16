@@ -1,4 +1,4 @@
-# Mi Primera Aplicación Express
+# Mi primera aplicación en Express
 
 Vamos a construir nuestra primera aplicación web con Node.js y Express, sirviendo páginas HTML.
 
@@ -30,6 +30,8 @@ express-first-app/
 │   ├── about.html      # Página sobre nosotros
 │   ├── blog.html       # Página del blog
 │   └── 404.html        # Página de error 404
+├── public/             # Archivos estáticos (CSS, imágenes, etc.)
+│   └── styles.css      # Tu archivo CSS (vacío, añade estilos tú)
 ├── package.json        # Dependencias y scripts (lo crearás en Iteración 0)
 ├── .env.example        # Plantilla para variables de entorno
 ├── .env                # Variables de entorno (lo crearás en Iteración 0)
@@ -40,6 +42,8 @@ express-first-app/
 
 - **app.js** - Aquí es donde crearás tus rutas. Este archivo tiene comentarios que te guían.
 - **views/** - Carpeta que contiene todas las páginas HTML que tu servidor va a servir.
+- **public/** - Carpeta para archivos estáticos (CSS, imágenes, JavaScript del cliente).
+- **public/styles.css** - Archivo CSS vacío donde puedes añadir tus estilos personalizados.
 - **.env** - Archivo para almacenar variables de entorno como el puerto del servidor.
 - **package.json** - Define las dependencias del proyecto y scripts npm.
 
@@ -111,21 +115,48 @@ Antes de empezar con las rutas, necesitas configurar tu entorno de trabajo desde
    PORT=3000
    ```
 
-6. **Añadir Morgan (middleware de logging):**
-
-   Morgan es un middleware que registra todas las peticiones HTTP en la consola. Esto te ayudará a ver qué rutas se están visitando.
+6. **Configurar archivos estáticos y Morgan:**
 
    Añade estas líneas a tu `app.js` (después de `const app = express();` pero antes de las rutas):
+
    ```js
    import morgan from 'morgan';
 
+   // Servir archivos estáticos desde la carpeta 'public'
+   app.use(express.static('public'));
+
+   // Logger para ver las peticiones HTTP
    app.use(morgan('dev'));
    ```
+
+   **¿Qué hace `express.static('public')`?**
+
+   Sirve archivos estáticos (CSS, imágenes, JS) desde la carpeta `public`. Ahora tu `styles.css` estará disponible en `http://localhost:3000/styles.css`
 
 7. **Iniciar el servidor:**
    ```bash
    npm start
    ```
+
+   Deberías ver en la consola:
+   ```
+   Server running at http://localhost:3000
+   ```
+
+8. **Verificar que el servidor funciona:**
+
+   Abre tu navegador y visita `http://localhost:3000`
+
+   Verás este mensaje de error:
+   ```
+   Cannot GET /
+   ```
+
+   **¡Esto es correcto!** ✅
+
+   El servidor está funcionando, pero aún no has definido ninguna ruta. El error `Cannot GET /` significa que Express está escuchando pero no encuentra una ruta para `/`.
+
+   Crearemos las rutas en las siguientes iteraciones.
 
 ---
 
